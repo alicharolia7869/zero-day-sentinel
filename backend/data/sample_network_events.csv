@@ -1,0 +1,11 @@
+timestamp,source_ip,destination_ip,port,protocol,user_name,event_type,bytes_transferred,packet_count,connection_duration,failed_login_count,connection_frequency,destination_diversity,port_frequency,login_frequency,request_frequency,auth_anomaly_score,user_behavior_deviation,device_behavior_deviation,protocol_entropy
+2026-08-13T08:15:00,192.168.1.24,10.0.0.8,443,HTTPS,jsmith,connection,4500,120,180.5,0,12,8,5,5,15,5,0.12,0.08,0.25
+2026-08-13T08:16:00,192.168.1.55,10.0.0.5,443,HTTPS,mchen,login,1200,45,30.0,0,8,5,3,8,10,3,0.05,0.06,0.18
+2026-08-13T08:17:00,192.168.1.88,185.220.101.42,4444,TCP,svc_backup,data_transfer,350000,28000,2.1,18,95,72,88,65,180,82,0.78,0.85,0.91
+2026-08-13T08:18:00,192.168.1.102,10.0.0.12,22,SSH,alee,connection,8000,200,45.0,1,15,10,8,6,18,8,0.15,0.10,0.22
+2026-08-13T08:19:00,192.168.1.24,45.33.32.156,8080,TCP,admin,authentication,125000,15000,1.5,12,78,55,75,45,120,70,0.65,0.72,0.82
+2026-08-13T08:20:00,192.168.2.45,10.0.0.8,443,HTTPS,system,dns_query,500,25,5.0,0,3,2,2,1,4,2,0.02,0.03,0.10
+2026-08-13T08:21:00,192.168.1.55,198.51.100.77,31337,TCP,kpatel,connection,420000,42000,0.8,22,110,85,92,88,250,88,0.82,0.88,0.95
+2026-08-13T08:22:00,192.168.1.88,10.0.0.5,443,HTTPS,jsmith,file_access,15000,350,120.0,0,18,12,6,10,22,6,0.18,0.12,0.28
+2026-08-13T08:23:00,192.168.1.102,8.8.8.8,53,DNS,mchen,dns_query,256,12,0.5,0,5,3,2,3,6,2,0.04,0.05,0.12
+2026-08-13T08:24:00,192.168.1.24,203.0.113.88,9001,TCP,svc_backup,data_transfer,480000,48000,1.2,15,130,90,95,70,200,85,0.75,0.80,0.88
