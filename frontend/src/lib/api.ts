@@ -1,6 +1,6 @@
 import { INITIAL_MOCK_EVENTS, MOCK_THREATS, MOCK_INCIDENTS, MOCK_DEVICE_RISKS, MOCK_BASELINES, MOCK_MODEL_PERFORMANCE } from "./mock-data";
 
-const API_BASE = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000/api";
+const API_BASE = process.env.NEXT_PUBLIC_API_URL || "/api";
 
 export const api = {
   async me() {
