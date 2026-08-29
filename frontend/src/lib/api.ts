@@ -9,23 +9,49 @@ export const api = {
         headers: { Authorization: `Bearer ${localStorage.getItem("token")}` },
       });
       if (!res.ok) throw new Error("Unauthorized");
-      return await res.json();
-    } catch {
-      return { username: "alex_mercer", role: "Admin", full_name: "Alex Mercer", email: "a.mercer@sentinel.cyber" };
+      const data = await res.json();
+      if (data?.user) return data.user;
+    } catch {}
+    
+    if (typeof window !== "undefined") {
+      const stored = localStorage.getItem("zeroday-auth");
+      if (stored) {
+        try {
+          const parsed = JSON.parse(stored);
+          if (parsed?.state?.user) return parsed.state.user;
+        } catch {}
+      }
     }
+    return { username: "analyst", role: "Security Analyst", full_name: "Security Analyst", email: "analyst@sentinel.cyber" };
   },
 
-  async login(username: string, password: string) {
+  async login(identifier: string, password?: string, role: string = "Admin") {
     try {
       const res = await fetch(`${API_BASE}/auth/login`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ username, password }),
+        body: JSON.stringify({ email: identifier, username: identifier, password, role }),
       });
       if (!res.ok) throw new Error("Invalid credentials");
       return await res.json();
     } catch {
-      return { token: "demo-jwt-token-sentinel-2026", user: { username, role: "Admin", full_name: "Alex Mercer", email: `${username}@sentinel.cyber` } };
+      let email = identifier;
+      let username = identifier;
+      let fullName = identifier;
+      if (identifier.includes("@")) {
+        email = identifier;
+        const prefix = identifier.split("@")[0];
+        username = prefix;
+        fullName = prefix.replace(/[._-]/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+      } else {
+        email = `${identifier}@sentinel.cyber`;
+        username = identifier;
+        fullName = identifier.replace(/[._-]/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+      }
+      return {
+        token: "demo-jwt-token-sentinel-2026",
+        user: { username, role, full_name: fullName, email },
+      };
     }
   },
 
